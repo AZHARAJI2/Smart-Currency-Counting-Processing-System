@@ -1,0 +1,13 @@
+{
+  "denominations": [
+    100,
+    200,
+    250,
+    500,
+    1000
+  ],
+  "counting_speed": 1500,
+  "mqtt_broker": "broker.hivemq.com",
+  "mqtt_port": 1883,
+  "voice_enabled": true
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "Smart Currency Counter - Auto Timer Version",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -150, "left": 250, "attrs": { "pins": "i2c" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset_btn",
+      "top": 255.8,
+      "left": -115.2,
+      "attrs": { "color": "red", "label": "RESET", "bounce": "0" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -50, "left": -200, "attrs": { "color": "green" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 0,
+      "left": -200,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "lcd:VCC", "esp:VIN", "red", [ "v0" ] ],
+    [ "lcd:SDA", "esp:D21", "green", [ "v0" ] ],
+    [ "lcd:SCL", "esp:D22", "blue", [ "v0" ] ],
+    [ "reset_btn:1.l", "esp:D12", "red", [ "v0" ] ],
+    [ "reset_btn:2.l", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:D2", "green", [ "v0" ] ],
+    [ "led1:C", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
